@@ -1,8 +1,27 @@
 const { Pool } = require('pg');
+const fs = require('node:fs');
+const path = require('node:path');
 require('dotenv').config();
 
-const poolConfig = process.env.DATABASE_URL
-    ? { connectionString: process.env.DATABASE_URL, options: '-c client_encoding=UTF8', max: 5, connectionTimeoutMillis: 5000 }
+const databaseUrl = process.env.DATABASE_URL;
+const poolConfig = databaseUrl
+    ? {
+        connectionString: (() => {
+            const [base, query = ''] = databaseUrl.split('?');
+            const params = new URLSearchParams(query);
+            params.delete('sslmode');
+            params.delete('sslrootcert');
+            const remainingQuery = params.toString();
+            return remainingQuery ? base + '?' + remainingQuery : base;
+        })(),
+        ssl: {
+            ca: fs.readFileSync(path.resolve(__dirname, '../../../database/prod-ca-2021.crt'), 'utf8'),
+            rejectUnauthorized: true,
+        },
+        options: '-c client_encoding=UTF8',
+        max: 5,
+        connectionTimeoutMillis: 5000,
+    }
     : {
         host: process.env.DB_HOST,
         port: Number(process.env.DB_PORT),
