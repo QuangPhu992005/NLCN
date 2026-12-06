@@ -30,12 +30,16 @@ app.use('/api/recommendations', recommendationRoutes);
 app.use('/api/majors', majorRoutes);
 app.use('/api/subjects', subjectRoutes);
 
-app.get('/api/health', async (_req, res) => {
+app.get('/api/health', (_req, res) => {
+    res.json({ success: true, message: 'Application is running' });
+});
+
+app.get('/api/health/db', async (_req, res) => {
     try {
         const result = await pool.query('SELECT NOW()');
-        res.json({ success: true, message: 'Database connected successfully!', time: result.rows[0].now });
+        res.json({ success: true, message: 'Database connected successfully', time: result.rows[0].now });
     } catch (_error) {
-        res.status(500).json({ success: false, message: 'Database connection failed' });
+        res.status(503).json({ success: false, message: 'Database connection failed' });
     }
 });
 

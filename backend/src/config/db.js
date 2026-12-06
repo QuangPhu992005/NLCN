@@ -2,7 +2,7 @@ const { Pool } = require('pg');
 require('dotenv').config();
 
 const poolConfig = process.env.DATABASE_URL
-    ? { connectionString: process.env.DATABASE_URL, options: '-c client_encoding=UTF8', max: 5 }
+    ? { connectionString: process.env.DATABASE_URL, options: '-c client_encoding=UTF8', max: 5, connectionTimeoutMillis: 5000 }
     : {
         host: process.env.DB_HOST,
         port: Number(process.env.DB_PORT),
