@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: nlcn-huong-nghiep
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PYTHON_EXECUTABLE
+        value: python3
+      - key: PYTHONIOENCODING
+        value: utf-8

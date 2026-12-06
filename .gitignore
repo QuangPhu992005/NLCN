@@ -1,0 +1,15 @@
+# Secrets and local configuration
+**/.env
+**/.env.*
+!.env.example
+
+# Dependencies and generated output
+**/node_modules/
+**/dist/
+**/coverage/
+*.log
+
+# Local editor files
+.vscode/
+.idea/
+*.swp
