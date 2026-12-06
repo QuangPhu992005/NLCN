@@ -38,7 +38,8 @@ app.get('/api/health/db', async (_req, res) => {
     try {
         const result = await pool.query('SELECT NOW()');
         res.json({ success: true, message: 'Database connected successfully', time: result.rows[0].now });
-    } catch (_error) {
+    } catch (error) {
+        console.error('[db-health] PostgreSQL connection error:', error.code || error.message);
         res.status(503).json({ success: false, message: 'Database connection failed' });
     }
 });
